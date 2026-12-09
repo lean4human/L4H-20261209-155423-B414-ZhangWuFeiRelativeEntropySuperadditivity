@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An empty factor gives an empty product matrix with trace zero, so no trace-one joint density matrix can occur in that case.",
+      "clause": "finite-complex-systems",
+      "conclusion": "The three unitary witnesses and the entropy inequality are required for every admissible pair of subsystem dimensions.",
+      "definitions": "For an orthonormal basis on each complex Hilbert space the joint matrix basis is indexed by the product Fin a × Fin b.",
+      "dependencies": "The coordinate model uses Mathlib matrices and finite index types. A change of orthonormal basis transports density, partial traces and unitary orbits.",
+      "hypotheses": "The source assumes finite complex Hilbert spaces. The target imposes no dimension equality or numerical bound.",
+      "nonvacuity": "For every positive pair of dimensions the normalized identity is a joint density matrix and supplies a positive definite reference.",
+      "quantifiers": "Both subsystem dimensions range independently over natural numbers before the universal pair of joint states is introduced.",
+      "scope_and_credit": "The finite-dimensional setting comes from Zhang, Wu and Fei, arXiv:1210.4720v4 §1 and §4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank-deficient input density matrices, including pure input states, belong to the quantified domain.",
+      "clause": "universal-density-states",
+      "conclusion": "The two joint states supply both actual reduced-state pairs and the arguments of the joint relative entropy.",
+      "definitions": "DensityState is the subtype of complex CStarMatrix values satisfying positive semidefiniteness and trace equal to one.",
+      "dependencies": "The subtype uses the Mathlib CStarMatrix order and Matrix.trace on the same complex square matrix.",
+      "hypotheses": "The density condition applies to both states. Only the reference σ is additionally required to be positive definite.",
+      "nonvacuity": "Normalized identities are density matrices and any rank-one orthogonal projection of trace one is an admissible input.",
+      "quantifiers": "For each a and b the target universally quantifies over both joint density matrices ρ and σ.",
+      "scope_and_credit": "This is the density-state domain used in §1 and in the conjecture of Zhang, Wu and Fei on p. 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singular references are outside the hypothesis. A one-dimensional marginal reference is the trace-one scalar matrix [1].",
+      "clause": "full-rank-reference",
+      "conclusion": "The joint and both marginal reference matrices have full support, so all three relative entropies take finite real values.",
+      "definitions": "A full-rank positive semidefinite finite matrix has strictly positive eigenvalues, which is positive definiteness.",
+      "dependencies": "Mathlib Matrix.PosDef represents the reference condition after converting the CStarMatrix to its underlying Matrix.",
+      "hypotheses": "The implication assumes PosDef for σ alone. For each nonzero marginal vector a partial trace sums positive quadratic forms along an orthonormal basis of the other factor.",
+      "nonvacuity": "For positive dimensions σ equal to the joint normalized identity satisfies the positivity and trace requirements.",
+      "quantifiers": "The hypothesis applies to the universally chosen joint reference before the three existential unitary choices.",
+      "scope_and_credit": "The authors explicitly impose full rank on σAB in the sentence following (4.2), printed and PDF p. 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If a subsystem is one-dimensional, tracing it out identifies the other marginal with the original matrix and its own marginal is the scalar one.",
+      "clause": "actual-partial-traces",
+      "conclusion": "The A term uses traceOutB on each joint state and the B term uses traceOutA on each joint state.",
+      "definitions": "Summing M (k,i) (k,j) traces out A and retains B. Summing M (i,k) (j,k) traces out B and retains A.",
+      "dependencies": "The marginal maps are finite coordinate sums over Mathlib Matrix entries with no additional choice of reduced states.",
+      "hypotheses": "The joint density hypotheses make both reductions positive semidefinite with trace one. Joint reference positivity gives strict positivity of both reference reductions.",
+      "nonvacuity": "For the joint normalized identity the two finite sums produce the normalized identities of the retained factors.",
+      "quantifiers": "The same two partial-trace maps apply to both joint matrices. All four marginals are determined by ρ and σ.",
+      "scope_and_credit": "The correspondence uses the reduced states described after (1.1) and reused in (4.2) of Zhang, Wu and Fei.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero input eigenvalues contribute zero to the trace term containing the input logarithm, as specified by the zero-log-zero convention.",
+      "clause": "real-quantum-relative-entropy",
+      "conclusion": "The Lean real expression gives the finite trace branch of the relative entropy in §1 for the three comparisons of (4.2).",
+      "definitions": "CFC.log gives the spectral natural logarithm. The trace of the product with the self-adjoint logarithm difference is real by cyclicity, so taking its real part preserves the value.",
+      "dependencies": "Mathlib supplies CStarMatrix, the continuous functional calculus logarithm, matrix trace and the real part operation.",
+      "hypotheses": "The reference is positive definite in each use. The first state is positive semidefinite and can be singular.",
+      "nonvacuity": "A positive definite reference exists in every admissible dimension and equal inputs and references give finite entropy zero.",
+      "quantifiers": "One entropy function applies to all three pairs consisting of a conjugated input and its corresponding positive definite reference.",
+      "scope_and_credit": "The finite-support formula is from p. 2 §1. The full-rank reference in (4.2) selects that branch for the entire target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The one-dimensional unitary group acts trivially by conjugation. Scalar identity inputs yield constant unitary orbits.",
+      "clause": "independent-unitaries",
+      "conclusion": "The witnesses conjugate the joint input and the two actual input marginals. Each reference appears in its original coordinates.",
+      "definitions": "Matrix.unitaryGroup membership encodes the three unitarity conditions. Conjugation multiplies the input by U on the left and its adjoint on the right.",
+      "dependencies": "The corresponding Lean expressions use Mathlib Matrix.unitaryGroup and matrix star for conjugate transpose.",
+      "hypotheses": "The witnesses must act on the spaces named in (4.2). The joint unitary ranges over the full unitary group of the product space.",
+      "nonvacuity": "Identity operators exist in all three unitary groups, and the requested comparison is an additional condition on the choices.",
+      "quantifiers": "UAB, UA and UB are three independent existential choices for each admissible pair of states and dimensions.",
+      "scope_and_credit": "The three groups and their independent choices occur together in the paragraph introducing (4.2) on p. 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is allowed. With a one-dimensional factor the corresponding marginal relative entropy is zero and the other input can use the matching joint orbit.",
+      "clause": "joint-greater-than-marginal-sum",
+      "conclusion": "The paper puts the joint relative entropy first with ≥. Lean reverses the written order of the sides and uses ≤ for the same inequality.",
+      "definitions": "The A summand retains A on both matrices, the B summand retains B, and the right-hand Lean term uses both joint matrices.",
+      "dependencies": "This target comparison uses the local entropy, conjugation and partial-trace definitions and real addition and order.",
+      "hypotheses": "Each input is conjugated by its own unitary and each reference is fixed. The summed terms use marginals of the original joint states.",
+      "nonvacuity": "The comparison concerns actual admissible states, including equal positive definite inputs and references for which identities give equality.",
+      "quantifiers": "The comparison is inside the scope of all three unitary witnesses and the universal full-rank reference problem.",
+      "scope_and_credit": "The complete conjecture is the authors’ (4.2). Their (4.1) gives the orbit extrema used to restate it spectrally as (4.3). TrureTuring supplies the later formal refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "800624bd77055d2c9a4717e38ef73a52c352b20c4d65005265d673936616d533",
+  "repository": "lean4human/L4H-20261209-155423-B414-ZhangWuFeiRelativeEntropySuperadditivity",
+  "reviewer_operation": "site-review-J5p6almBuhL-_T1zpGVLnWWn8s4jLGNVGnF6vwGAvus",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README asks the finite-dimensional conjecture (4.2) in full, including the arbitrary joint density pair, full-rank reference, two actual partial traces on each state, trace-formula relative entropy, three independently chosen unitary witnesses and the inclusive comparison. The anchored clauses cover these conditions in the frozen Target.lean. Section 1 supplies the relative entropy and reduced-state context, and (4.1) supplies the extrema giving the equivalent (4.3). The separate questions of §2 have their own source coordinates.",
+  "source_digest": "b55134ce7899bcbfe896216da6489255125f54a99762f8f84e7e9d5ad61c07e9",
+  "target_id": "proposition"
+}
