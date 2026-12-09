@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-155423-B414-ZhangWuFeiRelativeEntropySuperadditivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(H_A\\) and \\(H_B\\) be finite-dimensional complex Hilbert spaces. For every density matrix \\(\\rho_{AB}\\) and every full-rank density matrix \\(\\sigma_{AB}\\) on \\(H_A\\otimes H_B\\), do there exist unitaries \\(U_{AB}\\) on \\(H_A\\otimes H_B\\), \\(U_A\\) on \\(H_A\\) and \\(U_B\\) on \\(H_B\\) such that\n\\[\n S(U_{AB}\\rho_{AB}U_{AB}^{\\dagger}\\Vert\\sigma_{AB})\n \\ge S(U_A\\rho_A U_A^{\\dagger}\\Vert\\sigma_A)\n    + S(U_B\\rho_B U_B^{\\dagger}\\Vert\\sigma_B)?\n\\]",
+          "title": "Zhang–Wu–Fei Conjecture (4.2) on weak superadditivity of quantum relative entropy",
+          "value": "The conjecture asks whether choosing global and local unitary conjugations can make the joint relative entropy dominate the sum of the two marginal relative entropies."
+        },
+        "zh": {
+          "statement": "设 \\(H_A,H_B\\) 为有限维复希尔伯特空间。对 \\(H_A\\otimes H_B\\) 上的每个密度矩阵 \\(\\rho_{AB}\\) 和每个满秩密度矩阵 \\(\\sigma_{AB}\\)，是否存在分别作用于 \\(H_A\\otimes H_B\\)、\\(H_A\\) 和 \\(H_B\\) 的酉算子 \\(U_{AB},U_A,U_B\\)，使得\n\\[\n S(U_{AB}\\rho_{AB}U_{AB}^{\\dagger}\\Vert\\sigma_{AB})\n \\ge S(U_A\\rho_A U_A^{\\dagger}\\Vert\\sigma_A)\n    + S(U_B\\rho_B U_B^{\\dagger}\\Vert\\sigma_B)?\n\\]",
+          "title": "Zhang–Wu–Fei 关于量子相对熵弱超可加性的猜想 (4.2)",
+          "value": "该猜想询问，能否通过选择整体和局部的酉共轭，使联合态的相对熵不小于两个约化态相对熵之和。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Lin Zhang",
+          "Junde Wu",
+          "Shao-Ming Fei"
+        ],
+        "locator": "§4, printed and PDF p. 6, conjecture (4.2), beginning “Based on the above result, we propose the following conjecture”. The full-rank assumption follows (4.2).",
+        "path": "README.md",
+        "prior_credit": "Zhang, Wu and Fei propose (4.2) in §4 and report numerical evidence. They give the unitary orbit extrema in (4.1) and the corresponding spectral formulation in (4.3). TrureTuring formally refutes the full conjecture with a maximally mixed two-qubit input and a positive definite diagonal reference.",
+        "revision": "135564a5a7c81f729d947cea578561cde04a3067",
+        "sha256": "b55134ce7899bcbfe896216da6489255125f54a99762f8f84e7e9d5ad61c07e9"
+      },
+      "state": "preparing",
+      "target_digest": "9dd3b46dc25fc5b175367f1df0a121317c02eb5b26fdf46fd459fd478896a3d6"
+    }
+  }
 }
