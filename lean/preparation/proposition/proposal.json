@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(H_A\\) and \\(H_B\\) be finite-dimensional complex Hilbert spaces.",
+      "id": "finite-complex-systems",
+      "lean_fragment": "∀ (a b : ℕ) (ρ σ : DensityState (Fin a × Fin b)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A density matrix is positive semidefinite and has trace one.",
+      "id": "universal-density-states",
+      "lean_fragment": "{ρ : CStarMatrix n n ℂ // 0 ≤ ρ ∧ Matrix.trace ρ = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Full rank makes \\(\\sigma_{AB}\\) and both of its reduced states positive definite.",
+      "id": "full-rank-reference",
+      "lean_fragment": "(CStarMatrix.ofMatrix.symm σ.1).PosDef →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each \\(\\tau=\\rho,\\sigma\\), the reduced states are \\(\\tau_A=\\operatorname{Tr}_B\\tau_{AB}\\) and \\(\\tau_B=\\operatorname{Tr}_A\\tau_{AB}\\).",
+      "id": "actual-partial-traces",
+      "lean_fragment": "  fun i j => ∑ k, M (k, i) (k, j)\n\n/-- Trace out the second subsystem, retaining the first. -/\nnoncomputable def ZhangWuFei.traceOutB {A B : Type*} [Fintype B]\n    (M : Matrix (A × B) (A × B) ℂ) : Matrix A A ℂ :=\n  fun i j => ∑ k, M (i, k) (j, k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For such a reference \\(\\omega\\), \\(S(\\tau\\Vert\\omega)=\\operatorname{Tr}[\\tau(\\log\\tau-\\log\\omega)]\\), using natural logarithms and the convention \\(0\\log 0=0\\).",
+      "id": "real-quantum-relative-entropy",
+      "lean_fragment": "(Matrix.trace (ρ * (CFC.log ρ - CFC.log σ))).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "do there exist unitaries \\(U_{AB}\\) on \\(H_A\\otimes H_B\\), \\(U_A\\) on \\(H_A\\) and \\(U_B\\) on \\(H_B\\) such that",
+      "id": "independent-unitaries",
+      "lean_fragment": "∃ (UAB : Matrix (Fin a × Fin b) (Fin a × Fin b) ℂ)\n        (_hAB : UAB ∈ Matrix.unitaryGroup (Fin a × Fin b) ℂ)\n        (UA : Matrix (Fin a) (Fin a) ℂ) (_hA : UA ∈ Matrix.unitaryGroup (Fin a) ℂ)\n        (UB : Matrix (Fin b) (Fin b) ℂ) (_hB : UB ∈ Matrix.unitaryGroup (Fin b) ℂ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S(U_{AB}\\rho_{AB}U_{AB}^{\\dagger}\\Vert\\sigma_{AB})\n \\ge S(U_A\\rho_A U_A^{\\dagger}\\Vert\\sigma_A)\n    + S(U_B\\rho_B U_B^{\\dagger}\\Vert\\sigma_B)",
+      "id": "joint-greater-than-marginal-sum",
+      "lean_fragment": "relativeEntropy (conjugate UA (traceOutB ρAB)) (CStarMatrix.ofMatrix (traceOutB σAB)) +\n            relativeEntropy (conjugate UB (traceOutA ρAB)) (CStarMatrix.ofMatrix (traceOutA σAB)) ≤\n          relativeEntropy (conjugate UAB ρAB) σ.1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-135564a5a7c81f729d947cea578561cde04a3067",
+  "reading": {
+    "en": {
+      "contribution": "The target states the complete finite-dimensional conjecture with actual partial traces and the finite trace formula for each divergence. It fixes the proposition whose negation the companion submission cites.",
+      "credit": "Lin Zhang, Junde Wu and Shao-Ming Fei pose (4.2) in arXiv:1210.4720v4, §4, p. 6, and report numerical evidence. TrureTuring supplies the formal refutation in its separate, fixed upstream declaration.",
+      "motivation": "The paper asks whether choosing separate unitary conjugations of an input state and its two marginals can restore a superadditivity inequality for relative entropy with a full-rank reference.",
+      "statement": "Let \\(H_A\\) and \\(H_B\\) be finite-dimensional complex Hilbert spaces. For every density matrix \\(\\rho_{AB}\\) and every full-rank density matrix \\(\\sigma_{AB}\\) on \\(H_A\\otimes H_B\\), do there exist unitaries \\(U_{AB}\\) on \\(H_A\\otimes H_B\\), \\(U_A\\) on \\(H_A\\) and \\(U_B\\) on \\(H_B\\) such that\n\\[\n S(U_{AB}\\rho_{AB}U_{AB}^{\\dagger}\\Vert\\sigma_{AB})\n \\ge S(U_A\\rho_A U_A^{\\dagger}\\Vert\\sigma_A)\n    + S(U_B\\rho_B U_B^{\\dagger}\\Vert\\sigma_B)?\n\\]",
+      "title": "Zhang–Wu–Fei Conjecture (4.2) on weak superadditivity of quantum relative entropy"
+    },
+    "zh": {
+      "contribution": "Lean 目标固定完整的有限维猜想，使用实际偏迹和有限的迹公式。配套解答引用这一命题的否定。",
+      "credit": "Lin Zhang、Junde Wu 与 Shao-Ming Fei 在 arXiv:1210.4720v4 第 6 页第 4 节提出猜想 (4.2) 并报告数值证据。形式化否证归于 TrureTuring 的固定上游声明。",
+      "motivation": "原文询问，在联合参考态满秩时，能否分别选择对联合输入态及其两个约化态的酉共轭，使联合相对熵达到弱超可加性。",
+      "statement": "设 \\(H_A,H_B\\) 为有限维复希尔伯特空间。对 \\(H_A\\otimes H_B\\) 上的每个密度矩阵 \\(\\rho_{AB}\\) 和每个满秩密度矩阵 \\(\\sigma_{AB}\\)，是否存在分别作用于 \\(H_A\\otimes H_B\\)、\\(H_A\\) 和 \\(H_B\\) 的酉算子 \\(U_{AB},U_A,U_B\\)，使得\n\\[\n S(U_{AB}\\rho_{AB}U_{AB}^{\\dagger}\\Vert\\sigma_{AB})\n \\ge S(U_A\\rho_A U_A^{\\dagger}\\Vert\\sigma_A)\n    + S(U_B\\rho_B U_B^{\\dagger}\\Vert\\sigma_B)?\n\\]",
+      "title": "Zhang–Wu–Fei 关于量子相对熵弱超可加性的猜想 (4.2)"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-155423-B414-ZhangWuFeiRelativeEntropySuperadditivity",
+  "review_scope": {
+    "boundary_cases": "A zero-dimensional factor yields no density-state pair. A singular input is allowed with the usual zero-log-zero contribution. Full rank of the reference and its reductions ensures every divergence is finite.",
+    "correspondence": {
+      "conclusion": "The sum of the two marginal relative entropies is at most the joint relative entropy, with the unitary action applied separately to the first argument of each term.",
+      "correspondence": "Choose orthonormal bases and use product indices. The two entry sums implement the actual partial traces and the full-rank assumption supplies the finite branch of the relative entropy in all three terms.",
+      "definitions": "Use the trace-one positive semidefinite complex matrix subtype, finite sums for both partial traces, conjugate transpose for each unitary action and the real trace of the spectral natural-log expression.",
+      "hypotheses": "The spaces are finite-dimensional over ℂ. Both joint matrices are density states, the reference joint state is positive definite and the three witnesses are unitary on their respective spaces.",
+      "reviewer": "site-review-J5p6almBuhL-_T1zpGVLnWWn8s4jLGNVGnF6vwGAvus",
+      "scope": "This is Zhang, Wu and Fei's full conjecture (4.2) in the cited version, with three independent unitary choices for each pair. Equation (4.3) is its spectral restatement using the extrema of (4.1).",
+      "source_statement": "arXiv:1210.4720v4, p. 6 §4, equation (4.2) and the sentence immediately following it state the full-rank-reference conjecture. The relative entropy and reduced states are described on p. 2 §1."
+    },
+    "dependencies": "The frozen target imports Mathlib modules for complex CStar matrices, matrix order, continuous functional calculus logarithms and unitary groups. The TrureTuring refutation is a separate downstream citation.",
+    "domains": "The universal dimensions index finite complex Hilbert spaces through Fin a and Fin b. Joint states have trace one and are positive semidefinite. Witnesses lie in the joint and two subsystem unitary groups.",
+    "nonvacuity": "Positive-dimensional pairs admit normalized identity states and references. Equal inputs and references realize equality with identity conjugations, so admissible data and the comparison both have concrete instances.",
+    "preparer": "site-publication-135564a5a7c81f729d947cea578561cde04a3067",
+    "reviewer": "site-review-J5p6almBuhL-_T1zpGVLnWWn8s4jLGNVGnF6vwGAvus",
+    "source_sha256": "b55134ce7899bcbfe896216da6489255125f54a99762f8f84e7e9d5ad61c07e9",
+    "target_digest": "9dd3b46dc25fc5b175367f1df0a121317c02eb5b26fdf46fd459fd478896a3d6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Lin Zhang",
+      "Junde Wu",
+      "Shao-Ming Fei"
+    ],
+    "locator": "§4, printed and PDF p. 6, conjecture (4.2), beginning “Based on the above result, we propose the following conjecture”. The full-rank assumption follows (4.2).",
+    "path": "README.md",
+    "prior_credit": "Zhang, Wu and Fei propose (4.2) in §4 and report numerical evidence. They give the unitary orbit extrema in (4.1) and the corresponding spectral formulation in (4.3). TrureTuring formally refutes the full conjecture with a maximally mixed two-qubit input and a positive definite diagonal reference.",
+    "revision": "135564a5a7c81f729d947cea578561cde04a3067",
+    "sha256": "b55134ce7899bcbfe896216da6489255125f54a99762f8f84e7e9d5ad61c07e9"
+  },
+  "source_digest": "b55134ce7899bcbfe896216da6489255125f54a99762f8f84e7e9d5ad61c07e9",
+  "sources": {
+    "README.md": {
+      "sha256": "b55134ce7899bcbfe896216da6489255125f54a99762f8f84e7e9d5ad61c07e9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.CStarAlgebra.CStarMatrix\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.ExpLog.Basic\nimport Mathlib.LinearAlgebra.UnitaryGroup\n\nopen scoped BigOperators ComplexOrder CStarAlgebra MatrixOrder\n\n/-- A positive semidefinite complex matrix of trace one. -/\ndef ZhangWuFei.DensityState (n : Type*) [Fintype n] [DecidableEq n] :=\n  {ρ : CStarMatrix n n ℂ // 0 ≤ ρ ∧ Matrix.trace ρ = 1}\n\n/-- Trace out the first subsystem, retaining the second. -/\nnoncomputable def ZhangWuFei.traceOutA {A B : Type*} [Fintype A]\n    (M : Matrix (A × B) (A × B) ℂ) : Matrix B B ℂ :=\n  fun i j => ∑ k, M (k, i) (k, j)\n\n/-- Trace out the second subsystem, retaining the first. -/\nnoncomputable def ZhangWuFei.traceOutB {A B : Type*} [Fintype B]\n    (M : Matrix (A × B) (A × B) ℂ) : Matrix A A ℂ :=\n  fun i j => ∑ k, M (i, k) (j, k)\n\nnoncomputable def ZhangWuFei.conjugate {n : Type*} [Fintype n] [DecidableEq n]\n    (U M : Matrix n n ℂ) : CStarMatrix n n ℂ :=\n  CStarMatrix.ofMatrix (U * M * star U)\n\n/-- Quantum relative entropy in nats on density matrices with positive definite reference. -/\nnoncomputable def ZhangWuFei.relativeEntropy {n : Type*} [Fintype n] [DecidableEq n]\n    (ρ σ : CStarMatrix n n ℂ) : ℝ :=\n  (Matrix.trace (ρ * (CFC.log ρ - CFC.log σ))).re\n\nopen ZhangWuFei (DensityState traceOutA traceOutB conjugate relativeEntropy)\n\n/-- Zhang, Wu and Fei, arXiv:1210.4720v4, p. 6, §4, conjecture (4.2). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (a b : ℕ) (ρ σ : DensityState (Fin a × Fin b)),\n    (CStarMatrix.ofMatrix.symm σ.1).PosDef →\n      ∃ (UAB : Matrix (Fin a × Fin b) (Fin a × Fin b) ℂ)\n        (_hAB : UAB ∈ Matrix.unitaryGroup (Fin a × Fin b) ℂ)\n        (UA : Matrix (Fin a) (Fin a) ℂ) (_hA : UA ∈ Matrix.unitaryGroup (Fin a) ℂ)\n        (UB : Matrix (Fin b) (Fin b) ℂ) (_hB : UB ∈ Matrix.unitaryGroup (Fin b) ℂ),\n        let ρAB := CStarMatrix.ofMatrix.symm ρ.1\n        let σAB := CStarMatrix.ofMatrix.symm σ.1\n        relativeEntropy (conjugate UA (traceOutB ρAB)) (CStarMatrix.ofMatrix (traceOutB σAB)) +\n            relativeEntropy (conjugate UB (traceOutA ρAB)) (CStarMatrix.ofMatrix (traceOutA σAB)) ≤\n          relativeEntropy (conjugate UAB ρAB) σ.1\n",
+    "state": "preparing",
+    "target_digest": "9dd3b46dc25fc5b175367f1df0a121317c02eb5b26fdf46fd459fd478896a3d6"
+  },
+  "target_id": "proposition"
+}
