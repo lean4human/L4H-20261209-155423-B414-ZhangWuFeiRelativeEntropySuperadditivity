@@ -24,6 +24,30 @@
           "value": "该猜想询问，能否通过选择整体和局部的酉共轭，使联合态的相对熵不小于两个约化态相对熵之和。"
         }
       },
+      "review": {
+        "boundary_cases": "A zero-dimensional factor yields no density-state pair. A singular input is allowed with the usual zero-log-zero contribution. Full rank of the reference and its reductions ensures every divergence is finite.",
+        "correspondence": {
+          "conclusion": "The sum of the two marginal relative entropies is at most the joint relative entropy, with the unitary action applied separately to the first argument of each term.",
+          "correspondence": "Choose orthonormal bases and use product indices. The two entry sums implement the actual partial traces and the full-rank assumption supplies the finite branch of the relative entropy in all three terms.",
+          "definitions": "Use the trace-one positive semidefinite complex matrix subtype, finite sums for both partial traces, conjugate transpose for each unitary action and the real trace of the spectral natural-log expression.",
+          "hypotheses": "The spaces are finite-dimensional over ℂ. Both joint matrices are density states, the reference joint state is positive definite and the three witnesses are unitary on their respective spaces.",
+          "reviewer": "site-review-J5p6almBuhL-_T1zpGVLnWWn8s4jLGNVGnF6vwGAvus",
+          "scope": "This is Zhang, Wu and Fei's full conjecture (4.2) in the cited version, with three independent unitary choices for each pair. Equation (4.3) is its spectral restatement using the extrema of (4.1).",
+          "source_statement": "arXiv:1210.4720v4, p. 6 §4, equation (4.2) and the sentence immediately following it state the full-rank-reference conjecture. The relative entropy and reduced states are described on p. 2 §1."
+        },
+        "dependencies": "The frozen target imports Mathlib modules for complex CStar matrices, matrix order, continuous functional calculus logarithms and unitary groups. The TrureTuring refutation is a separate downstream citation.",
+        "domains": "The universal dimensions index finite complex Hilbert spaces through Fin a and Fin b. Joint states have trace one and are positive semidefinite. Witnesses lie in the joint and two subsystem unitary groups.",
+        "evidence": {
+          "audit_sha256": "36f1ffbc563bbe3a4aa19ad1751e3c3e849613d2fb6481567e57ad9a3aa06380",
+          "owner_pull_request": 1,
+          "proposal_sha256": "800624bd77055d2c9a4717e38ef73a52c352b20c4d65005265d673936616d533"
+        },
+        "nonvacuity": "Positive-dimensional pairs admit normalized identity states and references. Equal inputs and references realize equality with identity conjugations, so admissible data and the comparison both have concrete instances.",
+        "preparer": "site-publication-135564a5a7c81f729d947cea578561cde04a3067",
+        "reviewer": "site-review-J5p6almBuhL-_T1zpGVLnWWn8s4jLGNVGnF6vwGAvus",
+        "source_sha256": "b55134ce7899bcbfe896216da6489255125f54a99762f8f84e7e9d5ad61c07e9",
+        "target_digest": "9dd3b46dc25fc5b175367f1df0a121317c02eb5b26fdf46fd459fd478896a3d6"
+      },
       "source": {
         "authors": [
           "Lin Zhang",
@@ -36,7 +60,7 @@
         "revision": "135564a5a7c81f729d947cea578561cde04a3067",
         "sha256": "b55134ce7899bcbfe896216da6489255125f54a99762f8f84e7e9d5ad61c07e9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9dd3b46dc25fc5b175367f1df0a121317c02eb5b26fdf46fd459fd478896a3d6"
     }
   }
